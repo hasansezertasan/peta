@@ -62,7 +62,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "0.13.12"
+rev = "0.13.15"
 hooks = [{ id = "uv-lock" }]
 
 # Runs before ruff so any `__all__` it inserts is sorted/formatted in the same pass.
@@ -73,7 +73,7 @@ hooks = [{ id = "ensure-dunder-all", name = "Ensure __all__", files = "^src/" }]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "v0.17.6"
+rev = "v0.17.7"
 hooks = [
   { id = "ruff-check" },
   { id = "ruff-format" },
