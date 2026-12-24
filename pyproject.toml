@@ -32,6 +32,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Software Development :: Libraries",
@@ -609,9 +610,16 @@ env_list = [
   # so run them in the default CI ``tox run`` invocation.
   "docs-doctest",
   "cli",
+<<<<<<< before updating
   # One test env per supported interpreter: keep in step with requires-python,
   # the classifiers, and the CI matrix (tests/smoke/test_python_support.py
   # enforces the first two).
+=======
+  "3.15",
+  "3.14",
+  "3.13",
+  "3.12",
+>>>>>>> after updating
   "3.11",
   "3.12",
   "3.13",
@@ -660,6 +668,7 @@ runner = "uv-venv-lock-runner"
 [tool.tox.env.style]
 base_python = ["3.14"]
 commands = [
+<<<<<<< before updating
   ["ruff", "check", "--no-fix"],
   ["ruff", "format", "--check", "--diff"],
   # The config targets the 3.11 floor; one explicit pass per newer supported
@@ -667,6 +676,29 @@ commands = [
   ["mypy", "--python-version", "3.12"],
   ["mypy", "--python-version", "3.13"],
   ["mypy", "--python-version", "3.14"],
+=======
+  [
+    "ruff",
+    "check",
+    "--no-fix",
+  ],
+  [
+    "ruff",
+    "format",
+    "--check",
+    "--diff",
+  ],
+  [
+    "mypy",
+    "--python-version",
+    "3.11",
+  ],
+  [
+    "mypy",
+    "--python-version",
+    "3.15",
+  ],
+>>>>>>> after updating
   # Style runs once on Linux, so explicitly sweep platform-gated branches that
   # mypy would otherwise prune as unreachable on the host platform.
   [
@@ -724,13 +756,19 @@ commands = [
     "--metrics=off",
     "src",
   ],
+  # taplo only auto-discovers `.taplo.toml` at the root, so both passes name
+  # `.config/.taplo.toml` explicitly.
   [
     "taplo",
     "lint",
+    "--config",
+    ".config/.taplo.toml",
     "*.toml",
+    ".config/*.toml",
   ],
   # A strict `--check` gate, not fix mode: a generated file that taplo would
   # rewrite fails its own CI on first push.
+<<<<<<< before updating
   # `.taplo.toml` disables array auto expand/collapse so the shipped layout is
   # the canonical one regardless of which components are enabled. The `*.toml`
   # glob is non-recursive, so it scopes taplo to this project's own root TOML
@@ -742,6 +780,38 @@ commands = [
   ["actionlint"],
   ["ec"],
   ["sphinx-lint", "docs", "REPOSITORY_SETUP.rst"],
+=======
+  # `.config/.taplo.toml` disables array auto expand/collapse so the shipped
+  # layout is the canonical one regardless of which components are enabled. The
+  # `*.toml` and `.config/*.toml` globs are non-recursive, so they scope taplo to
+  # this project's own TOML (pyproject/prek/cobo.lock at the root, mise/taplo in
+  # `.config/`) without walking vendored `.tox`/`.venv`/site-packages trees — no
+  # exclude config needed.
+  [
+    "taplo",
+    "format",
+    "--config",
+    ".config/.taplo.toml",
+    "--check",
+    "--diff",
+    "*.toml",
+    ".config/*.toml",
+  ],
+  [
+    "typos",
+    "--diff",
+  ],
+  [
+    "ec",
+    "-config",
+    ".config/.editorconfig-checker.json",
+  ],
+  [
+    "sphinx-lint",
+    "docs",
+    "REPOSITORY_SETUP.rst",
+  ],
+>>>>>>> after updating
   # Collects (does not run) the suite and flags fixtures that are never used --
   # cheap, deterministic, and a natural fit next to the other whole-program
   # analyzers above (lint-imports, slotscheck).
